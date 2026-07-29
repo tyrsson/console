@@ -1,0 +1,34 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * php bin/console menu          # run the MenuCommand directly by name
+ * php bin/console list          # list all available commands
+ * php bin/console help menu     # show usage/options for a specific command
+ *
+ * composer app -- menu
+ */
+
+declare(strict_types=1);
+
+use Psr\Container\ContainerInterface;
+use Symfony\Component\Console\Application;
+use Symfony\Component\Console\CommandLoader\ContainerCommandLoader;
+
+chdir(dirname(__DIR__));
+
+require 'vendor/autoload.php';
+
+/** @var ContainerInterface $container */
+$container = require 'config/container.php';
+
+/** @var array{console?: array{commands?: array<string, class-string>}} $config */
+$config = $container->get('config');
+
+$application = new Application('Webware');
+$application->setCommandLoader(new ContainerCommandLoader(
+    $container,
+    $config['console']['commands'] ?? [],
+));
+
+exit($application->run());
