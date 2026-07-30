@@ -1,0 +1,6 @@
+{
+    "name": "Webware Console",
+    "version": "0.1.0",
+    "description": "Sample fixture used to exercise ReadFileQuery/ReadFileHandler",
+    "commands": ["menu", "file:read"]
+}
