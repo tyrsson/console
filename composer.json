@@ -7,7 +7,9 @@
         "webware/command-bus": "0.5.x-dev",
         "laminas/laminas-config-aggregator": "1.21.x-dev",
         "php-standard-library/terminal": "^6.2@dev",
-        "symfony/console": "^7.3.4"
+        "symfony/console": "^7.3.4",
+        "php-standard-library/filesystem": "^6.2",
+        "php-standard-library/file": "^6.2"
     },
     "license": "BSD-3-Clause",
     "autoload": {

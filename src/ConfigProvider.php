@@ -4,7 +4,12 @@ declare(strict_types=1);
 
 namespace App;
 
+use App\Console\Container\MenuCommandFactory;
+use App\Console\Container\ReadFileCommandFactory;
 use App\Console\MenuCommand;
+use App\Console\ReadFileCommand;
+use App\Query\ReadFileQuery;
+use App\QueryHandler\ReadFileHandler;
 use Webware\MessageBus\ConfigProvider as BusProvider;
 use Webware\MessageBus\MessageBusInterface;
 
@@ -21,7 +26,8 @@ final readonly class ConfigProvider
     {
         return [
             'commands' => [
-                'menu' => MenuCommand::class,
+                'menu'      => MenuCommand::class,
+                'file:read' => ReadFileCommand::class,
             ],
         ];
     }
@@ -30,10 +36,11 @@ final readonly class ConfigProvider
     {
         return [
             'invokables' => [
-                MenuCommand::class => MenuCommand::class,
+                ReadFileHandler::class => ReadFileHandler::class,
             ],
             'factories'  => [
-                // Add service factories here
+                MenuCommand::class     => MenuCommandFactory::class,
+                ReadFileCommand::class => ReadFileCommandFactory::class,
             ],
         ];
     }
@@ -41,7 +48,7 @@ final readonly class ConfigProvider
     public function getQueryMap(): array
     {
         return [
-            // Add query map here
+            ReadFileQuery::class => ReadFileHandler::class,
         ];
     }
 
