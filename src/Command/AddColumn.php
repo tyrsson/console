@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Command;
+
+use Webware\MessageBus\Command\CommandInterface;
+
+final readonly class AddColumn implements CommandInterface
+{
+    public function __construct(
+        public string $tableName,
+        public ColumnDefinition $column,
+    ) {}
+}

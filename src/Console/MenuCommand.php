@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Console;
 
+use App\Console\Prompt\CommandInputPrompter;
 use Override;
 use Psl\Ansi;
 use Psl\Ansi\Color;
@@ -13,7 +14,6 @@ use Psl\Terminal\Widget;
 use Psr\Container\ContainerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
@@ -105,6 +105,12 @@ final class MenuCommand extends Command
         /** @var Command $command */
         $command = $this->container->get($commandClass);
 
-        return $command->run(new ArrayInput([]), $output);
+        $commandInput = new CommandInputPrompter()->prompt($command);
+
+        if ($commandInput === null) {
+            return Command::SUCCESS;
+        }
+
+        return $command->run($commandInput, $output);
     }
 }
